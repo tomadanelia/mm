@@ -1,0 +1,31 @@
+﻿@{
+    ViewData["Title"] = "Home Page";
+}
+
+<div class="text-center">
+    <h1 class="display-4">Welcome</h1>
+    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+</div>
+<script type="text/javascript">
+    let ws = new WebSocket("wss://localhost:7066/Home/Talk");
+
+    ws.onopen = function () {
+        console.log("connected");
+    };
+
+    ws.onmessage = function(evt) {
+        alert(evt.data);
+    };
+
+    function sendclick()
+    {
+        if (ws.readyState === WebSocket.OPEN) {
+            ws.send(document.getElementById("x").value);
+        }
+    }
+</script>
+<div>
+    <input type="text" id="x"/>
+    <br/>
+    <input type="button"  value="send" onclick="sendclick();"/>
+</div>

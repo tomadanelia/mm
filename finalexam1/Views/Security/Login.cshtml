@@ -1,0 +1,18 @@
+﻿
+@{
+}
+@using (Html.BeginForm(FormMethod.Post))
+{
+    <div>
+        @ViewBag.Msg
+    </div>
+    <div>
+        @Html.TextBox("UID")
+    </div>
+    <div>
+        @Html.Password("PWD")
+    </div>
+    <div>
+        <input type="submit" value="Ok"/>
+    </div>
+}

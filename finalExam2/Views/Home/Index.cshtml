@@ -1,0 +1,28 @@
+﻿@{
+    ViewData["Title"] = "Home Page";
+}
+
+<div class="text-center">
+    <h1 class="display-4">Welcome</h1>
+    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+</div>
+<script type="text/javascript">
+    function okrun(){
+        var x= document.getElementById("x");
+        var y= document.getElementById("y");
+        var Http= new XMLHttpRequest();
+        Http.open("GET","Home/Sum?p="+ x.value+"&q="+y.value,false);
+        Http.send();
+        var h=JSON.parse(Http.responseText);
+        alert(h.r);
+    }
+</script>
+<div>
+    <div>
+        <input type="number" id="x"/>
+        <br />
+        <input type="number" id="y"/>
+        <br />
+        <input type="button" value="ok" onclick="okrun()" />
+    </div>
+</div>
